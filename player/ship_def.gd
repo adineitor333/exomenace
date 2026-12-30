@@ -14,5 +14,7 @@ extends Resource
 @export var integrity := 2
 @export var bombs := 2
 @export var invulnerable_ticks := 60
+## Chocar contra el cuerpo de un enemigo cuenta como un golpe.
+@export var contact_hits := true
 ## Al recibir un golpe se cancelan las balas enemigas dentro de este radio.
 @export var hit_cancel_radius := 48.0

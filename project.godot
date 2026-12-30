@@ -15,6 +15,11 @@ config/version="0.1.0"
 run/main_scene="res://nodes/practice/practice.tscn"
 config/features=PackedStringArray("4.8")
 
+[autoload]
+
+Events="*res://autoload/events.gd"
+RunState="*res://autoload/run_state.gd"
+
 [debug]
 
 gdscript/warnings/untyped_declaration=1

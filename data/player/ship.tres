@@ -12,4 +12,5 @@ lives = 3
 integrity = 2
 bombs = 2
 invulnerable_ticks = 60
+contact_hits = true
 hit_cancel_radius = 48.0
