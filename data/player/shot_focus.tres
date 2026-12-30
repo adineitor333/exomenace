@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShotDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://player/shot_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+bolts = 2
+damage = 2.0
+interval_ticks = 6
+speed = 480.0
+radius = 3.0
+spread_degrees = 0.0
+spacing = 8.0

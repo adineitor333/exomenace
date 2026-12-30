@@ -7,6 +7,8 @@ var automatic := true
 var input := PlayerInput.new()
 
 @onready var ship: Ship = $Ship
+@onready var shooter: Shooter = $Shooter
+@onready var bullets: BulletManager = $BulletManager
 
 
 func _physics_process(_delta: float) -> void:
@@ -20,3 +22,5 @@ func _physics_process(_delta: float) -> void:
 ## Un tick: nave, enemigos, patrones, balas, colisiones, efectos y limpieza.
 func step() -> void:
 	ship.tick(input)
+	shooter.tick(input, ship.position, bullets)
+	bullets.tick()
