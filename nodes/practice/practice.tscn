@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://sim/game_loop.gd" id="1"]
+[ext_resource type="PackedScene" path="res://player/ship.tscn" id="2"]
+
+[node name="Practice" type="Node2D"]
+
+[node name="GameLoop" type="Node2D" parent="."]
+position = Vector2(185, 0)
+script = ExtResource("1")
+
+[node name="Ship" parent="GameLoop" instance=ExtResource("2")]
+
+[node name="Panels" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Left" type="ColorRect" parent="Panels"]
+offset_right = 185.0
+offset_bottom = 360.0
+color = Color(0.11, 0.125, 0.153, 1)
+
+[node name="Right" type="ColorRect" parent="Panels"]
+offset_left = 455.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.11, 0.125, 0.153, 1)

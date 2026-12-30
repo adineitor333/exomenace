@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ShipDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://player/ship_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+speed = 150.0
+brake_speed = 60.0
+border_margin = 12.0
+hitbox_radius = 3.0
+lives = 3
+integrity = 2
+bombs = 2
+invulnerable_ticks = 60
+hit_cancel_radius = 48.0

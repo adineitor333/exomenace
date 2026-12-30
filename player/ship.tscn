@@ -1,0 +1,17 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://player/ship.gd" id="1"]
+[ext_resource type="Resource" path="res://data/player/ship.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/nave.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/nave_hitbox.png" id="4"]
+
+[node name="Ship" type="Node2D"]
+script = ExtResource("1")
+def = ExtResource("2")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("3")
+
+[node name="Hitbox" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("4")
