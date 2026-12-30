@@ -6,5 +6,6 @@ extends Node
 signal ship_hit
 signal life_lost
 signal game_over
+signal bomb_used
 signal enemy_killed(enemy: Damageable)
 @warning_ignore_restore("unused_signal")

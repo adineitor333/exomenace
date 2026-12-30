@@ -8,6 +8,10 @@ var is_over := false
 var input := PlayerInput.new()
 var enemies: Array[Damageable] = []
 
+@export var bomb: BombDef
+
+var _bomb_cooldown := 0
+
 @onready var ship: Ship = $Ship
 @onready var shooter: Shooter = $Shooter
 @onready var bullets: BulletManager = $BulletManager
@@ -21,6 +25,7 @@ func _ready() -> void:
 func restart() -> void:
 	RunState.start_run(ship.def)
 	is_over = false
+	_bomb_cooldown = 0
 	input.clear()
 	ship.reset()
 	shooter.reset()
@@ -48,11 +53,25 @@ func step() -> void:
 		return
 	ship.tick(input)
 	shooter.tick(input, ship.position, bullets)
+	_tick_bomb()
 	for enemy: Damageable in enemies:
 		enemy.tick(self)
 	bullets.tick()
 	Collision.apply_shots(bullets.player, enemies)
 	_check_ship_hit()
+
+
+func _tick_bomb() -> void:
+	_bomb_cooldown = maxi(_bomb_cooldown - 1, 0)
+	if _bomb_cooldown > 0 or RunState.bombs <= 0 or not input.is_pending(PlayerInput.Action.BOMB):
+		return
+	input.consume(PlayerInput.Action.BOMB)
+	_bomb_cooldown = bomb.cooldown_ticks
+	RunState.bombs -= 1
+	bullets.enemy.cancel_all()
+	for enemy: Damageable in enemies:
+		enemy.take_damage(bomb.damage_to(enemy))
+	Events.bomb_used.emit()
 
 
 func _check_ship_hit() -> void:

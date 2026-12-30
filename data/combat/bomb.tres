@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BombDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://player/bomb_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+small_fraction = 1.0
+large_fraction = 0.25
+miniboss_fraction = 0.08
+boss_fraction = 0.08
+cooldown_ticks = 30

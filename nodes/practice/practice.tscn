@@ -14,6 +14,13 @@ layer = 10
 script = ExtResource("3")
 loop = NodePath("../GameLoop")
 
+[node name="Flash" type="ColorRect" parent="Panels"]
+offset_left = 185.0
+offset_right = 455.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.84, 0.94, 0.93, 0)
+
 [node name="Left" type="ColorRect" parent="Panels"]
 offset_right = 185.0
 offset_bottom = 360.0
