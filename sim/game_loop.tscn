@@ -18,6 +18,7 @@ bomb = ExtResource("8")
 
 [node name="PlayerShots" type="MultiMeshInstance2D" parent="."]
 script = ExtResource("3")
+rotate_sprites = true
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 

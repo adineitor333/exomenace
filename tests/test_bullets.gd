@@ -3,6 +3,7 @@ extends TestCase
 
 func _pool(capacity: int) -> BulletPool:
 	var pool := BulletPool.new()
+	pool.rotate_sprites = true
 	pool.setup(capacity, BulletManager.ENEMY_SPRITES)
 	return pool
 

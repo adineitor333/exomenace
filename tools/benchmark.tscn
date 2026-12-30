@@ -10,6 +10,7 @@ script = ExtResource("1")
 [node name="PlayerShots" type="MultiMeshInstance2D" parent="."]
 position = Vector2(185, 0)
 script = ExtResource("3")
+rotate_sprites = true
 
 [node name="EnemyBullets" type="MultiMeshInstance2D" parent="."]
 position = Vector2(185, 0)

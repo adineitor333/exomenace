@@ -15,6 +15,10 @@ const OFFSCREEN_MARGIN := 8.0
 
 const SHADER := preload("res://sim/bullet.gdshader")
 
+## Gira cada sprite hacia donde va la bala. Las balas enemigas son redondas y, giradas a
+## esta resolución, se ven dentadas.
+@export var rotate_sprites := false
+
 var capacity := 0
 var count := 0
 var positions: PackedVector2Array = []
@@ -69,8 +73,10 @@ func spawn(at: Vector2, velocity: Vector2, radius: float, damage: float, type: i
 	damages[i] = damage
 	types[i] = type
 	depths[i] = depth
-	# El sprite mira hacia arriba y se gira hacia donde va la bala.
-	var up := velocity.normalized() if velocity != Vector2.ZERO else Vector2.UP
+	# Los sprites se dibujan mirando hacia arriba.
+	var up := Vector2.UP
+	if rotate_sprites and velocity != Vector2.ZERO:
+		up = velocity.normalized()
 	var o := i * STRIDE
 	_buffer[o] = -up.y
 	_buffer[o + 1] = -up.x
